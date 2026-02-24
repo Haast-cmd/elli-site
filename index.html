@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ellen 💛</title>
+  <style>
+    body{
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe0f2, #fff6dc);
+      color:#1f1f1f;
+      overflow:hidden;
+    }
+    .card{
+      width:min(720px, 92vw);
+      background: rgba(255,255,255,.85);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.15);
+      padding: 32px;
+      text-align:center;
+      position:relative;
+      z-index:2;
+    }
+    h1{ margin:0 0 16px; font-size: 30px; }
+    p{ line-height:1.7; font-size:16px; }
+    button{
+      margin-top:20px;
+      border:0;
+      border-radius: 18px;
+      padding: 12px 20px;
+      cursor:pointer;
+      background:#111;
+      color:white;
+      font-weight:600;
+      transition:0.3s;
+    }
+    button:hover{
+      transform:scale(1.05);
+      background:#ff4fa3;
+    }
+    .row{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .hidden{
+      margin-top:22px;
+      display:none;
+      font-weight:600;
+      font-size:17px;
+      white-space:pre-line;
+    }
+    .footer{
+      margin-top:20px;
+      font-size:13px;
+      opacity:.7;
+    }
+    .heart{
+      position:absolute;
+      left:0;
+      top:0;
+      pointer-events:none;
+      opacity:.9;
+      animation: floatUp linear forwards;
+      z-index:1;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.15));
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(110vh) scale(1); }
+      to{ transform: translateY(-20vh) scale(1.15); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Coloque o arquivo BabyDoll.mp3 na mesma pasta do ellen.html -->
+  <audio id="musica" src="birds.mp3" preload="auto"></audio>
+
+  <div class="card">
+    <h1>Ellen 💛</h1>
+
+    <p>
+      Eu podia só mandar uma mensagem normal…
+      mas achei que você merecia algo diferente.
+    </p>
+
+    <p>
+      Entre uma call de Fortnite e outra,
+      eu comecei a perceber que
+      você deixa tudo mais leve.
+    </p>
+
+    <p>
+      Não sei se é o seu jeito,
+      ou se é só eu mesmo…
+      mas eu gosto muito quando é você ali do meu lado.
+    </p>
+
+    <div class="row">
+      <button onclick="iniciar()">Começar com música 🎵</button>
+      <button onclick="mostrar()">Confidencial 🎮✨</button>
+    </div>
+
+    <div class="hidden" id="msg">
+Se a vida fosse uma partida,
+eu escolheria sempre cair perto de você.
+Não só no Fortnite… mas em qualquer lugar. 💛
+    </div>
+
+    <div class="footer">
+      — do seu duo favorito 💛
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById("musica");
+    const msg = document.getElementById("msg");
+
+    function hearts(qtd = 18){
+      for(let i=0;i<qtd;i++){
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = Math.random() < 0.6 ? "💛" : "✨";
+        h.style.left = (Math.random()*100) + "vw";
+        h.style.fontSize = (18 + Math.random()*28) + "px";
+        h.style.animationDuration = (3 + Math.random()*4) + "s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(), 8000);
+      }
+    }
+
+    function iniciar(){
+      // navegador só deixa tocar depois de clique, então aqui funciona
+      audio.volume = 0.7;
+      audio.play().catch(()=>{});
+      hearts(24);
+      msg.style.display = "block";
+    }
+
+    function mostrar(){
+      msg.style.display = "block";
+      hearts(14);
+    }
+  </script>
+</body>
+</html>
